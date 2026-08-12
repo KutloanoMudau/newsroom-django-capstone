@@ -10,6 +10,7 @@ venv/
 env/
 ENV/
 virtualenv/
+.docs-venv/
 
 # Distribution / packaging
 build/
