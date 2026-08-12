@@ -1,0 +1,10 @@
+.git
+.docs-venv
+venv
+.env
+*.sqlite3
+__pycache__
+*.pyc
+.DS_Store
+docs/_build
+Planning
