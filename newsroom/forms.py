@@ -1,4 +1,8 @@
-"""HTML forms used by the newsroom web interface."""
+"""HTML forms used by the newsroom web interface.
+
+Forms wrap model validation for article approval, registration (including
+optional publisher affiliation), newsletters, and publisher staff assignment.
+"""
 
 from django import forms
 from django.contrib.auth.forms import UserCreationForm
