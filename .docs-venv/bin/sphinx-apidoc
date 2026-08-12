@@ -1,8 +1,0 @@
-#!/bin/sh
-'''exec' "/Users/kutloanomudau/Library/Mobile Documents/com~apple~CloudDocs/Work_space/news_application 3/.docs-venv/bin/python3" "$0" "$@"
-' '''
-import sys
-from sphinx.ext.apidoc import main
-if __name__ == '__main__':
-    sys.argv[0] = sys.argv[0].removesuffix('.exe')
-    sys.exit(main())
