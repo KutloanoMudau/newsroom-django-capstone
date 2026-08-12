@@ -2,6 +2,13 @@
 
 Defines publishers, role-aware users, articles with approval workflow,
 and newsletters composed of approved articles.
+
+Models
+------
+* :class:`Publisher` — organisations that employ editors/journalists
+* :class:`CustomUser` — authenticated user with a newsroom role
+* :class:`Article` — content item awaiting or granted editorial approval
+* :class:`Newsletter` — curated set of approved articles
 """
 
 from django.contrib.auth.models import AbstractUser
