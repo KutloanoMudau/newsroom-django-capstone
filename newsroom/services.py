@@ -1,4 +1,8 @@
-"""Side-effect helpers triggered when articles are approved."""
+"""Side-effect helpers triggered when articles are approved.
+
+These helpers keep notification logic out of views so approval actions stay
+easy to test and reuse from both the HTML UI and the REST API.
+"""
 
 import logging
 import os
@@ -14,6 +18,9 @@ logger = logging.getLogger(__name__)
 
 def _article_subscribers(article: Article):
     """Return readers subscribed to the article's publisher or journalist.
+
+    Publisher-owned articles notify publisher subscribers. Independent
+    journalist articles notify readers who follow that journalist.
 
     Args:
         article: The approved article whose subscribers should be notified.
@@ -31,6 +38,9 @@ def _article_subscribers(article: Article):
 
 def dispatch_article_approval(article: Article):
     """Email subscribers and post an X integration payload for an approval.
+
+    Email failures are swallowed so editorial approval is never blocked.
+    Outbound HTTP failures are logged and ignored.
 
     Args:
         article: The article that has just been approved.
