@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Your Subscription Feed</h1>
+<p class="text-muted">
+    Approved articles from journalists and publishers you follow.
+    <a href="{% url 'manage_subscriptions' %}">Manage subscriptions</a>
+</p>
+<div class="row g-3 mt-1">
+    {% for article in articles %}
+        <div class="col-md-6">
+            <article class="card h-100">
+                <div class="card-body">
+                    <h2 class="h5">{{ article.title }}</h2>
+                    <p class="small text-muted">
+                        {% if article.author %}By {{ article.author.username }}{% endif %}
+                        {% if article.publisher %}Publisher: {{ article.publisher.name }}{% endif %}
+                    </p>
+                    <p>{{ article.content|truncatechars:220 }}</p>
+                </div>
+            </article>
+        </div>
+    {% empty %}
+        <p>
+            No articles from your subscriptions yet.
+            <a href="{% url 'manage_subscriptions' %}">Subscribe to journalists or publishers</a>
+            to fill this feed.
+        </p>
+    {% endfor %}
+</div>
+{% endblock %}

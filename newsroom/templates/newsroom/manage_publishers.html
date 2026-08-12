@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Manage Publishers</h1>
+<p class="text-muted">Create publishers and assign editors or journalists to them.</p>
+
+<div class="row g-4 mt-1">
+    <div class="col-md-6">
+        <h2 class="h5">Create publisher</h2>
+        <form method="post" class="card card-body">
+            {% csrf_token %}
+            <input type="hidden" name="action" value="create_publisher">
+            {% for field in publisher_form %}
+                <div class="mb-3">
+                    <label class="form-label">{{ field.label }}</label>
+                    {{ field }}
+                    {% for error in field.errors %}
+                        <div class="text-danger small">{{ error }}</div>
+                    {% endfor %}
+                </div>
+            {% endfor %}
+            <button class="btn btn-primary">Create publisher</button>
+        </form>
+    </div>
+    <div class="col-md-6">
+        <h2 class="h5">Assign staff</h2>
+        <form method="post" class="card card-body">
+            {% csrf_token %}
+            <input type="hidden" name="action" value="assign_staff">
+            {% for field in assign_form %}
+                <div class="mb-3">
+                    <label class="form-label">{{ field.label }}</label>
+                    {{ field }}
+                    {% if field.help_text %}<div class="form-text">{{ field.help_text }}</div>{% endif %}
+                    {% for error in field.errors %}
+                        <div class="text-danger small">{{ error }}</div>
+                    {% endfor %}
+                </div>
+            {% endfor %}
+            <button class="btn btn-secondary">Assign</button>
+        </form>
+    </div>
+</div>
+
+<h2 class="h5 mt-4">Existing publishers</h2>
+<table class="table">
+    <thead>
+    <tr>
+        <th>Name</th>
+        <th>Staff</th>
+    </tr>
+    </thead>
+    <tbody>
+    {% for publisher in publishers %}
+        <tr>
+            <td>{{ publisher.name }}</td>
+            <td>
+                {% for member in publisher.staff_members.all %}
+                    {{ member.username }} ({{ member.role }}){% if not forloop.last %}, {% endif %}
+                {% empty %}
+                    No staff assigned
+                {% endfor %}
+            </td>
+        </tr>
+    {% empty %}
+        <tr><td colspan="2">No publishers yet.</td></tr>
+    {% endfor %}
+    </tbody>
+</table>
+<style>
+    form input, form select, form textarea { width: 100%; display: block; }
+</style>
+{% endblock %}

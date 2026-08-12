@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Manage Subscriptions</h1>
+<p class="text-muted">
+    Subscribe to journalists and publishers to receive an email whenever an editor
+    approves one of their articles. You can also browse your
+    <a href="{% url 'subscribed_articles' %}">subscription feed</a>.
+</p>
+
+<div class="row g-4 mt-1">
+    <div class="col-lg-6">
+        <h2 class="h4">Journalists</h2>
+        {% for journalist in journalists %}
+            <div class="d-flex align-items-center justify-content-between border-bottom py-2">
+                <div>
+                    <strong>{{ journalist.username }}</strong>
+                    {% if journalist.affiliated_publisher %}
+                        <span class="text-muted small">
+                            · {{ journalist.affiliated_publisher.name }}
+                        </span>
+                    {% endif %}
+                </div>
+                {% if journalist.id in subscribed_journalist_ids %}
+                    <form method="post" action="{% url 'unsubscribe_journalist' journalist.pk %}">
+                        {% csrf_token %}
+                        <input type="hidden" name="next" value="{% url 'manage_subscriptions' %}">
+                        <button type="submit" class="btn btn-sm btn-outline-secondary">Unsubscribe</button>
+                    </form>
+                {% else %}
+                    <form method="post" action="{% url 'subscribe_journalist' journalist.pk %}">
+                        {% csrf_token %}
+                        <input type="hidden" name="next" value="{% url 'manage_subscriptions' %}">
+                        <button type="submit" class="btn btn-sm btn-primary">Subscribe</button>
+                    </form>
+                {% endif %}
+            </div>
+        {% empty %}
+            <p class="text-muted">No journalists available yet.</p>
+        {% endfor %}
+    </div>
+
+    <div class="col-lg-6">
+        <h2 class="h4">Publishers</h2>
+        {% for publisher in publishers %}
+            <div class="d-flex align-items-center justify-content-between border-bottom py-2">
+                <div>
+                    <strong>{{ publisher.name }}</strong>
+                    {% if publisher.description %}
+                        <div class="text-muted small">{{ publisher.description|truncatechars:80 }}</div>
+                    {% endif %}
+                </div>
+                {% if publisher.id in subscribed_publisher_ids %}
+                    <form method="post" action="{% url 'unsubscribe_publisher' publisher.pk %}">
+                        {% csrf_token %}
+                        <input type="hidden" name="next" value="{% url 'manage_subscriptions' %}">
+                        <button type="submit" class="btn btn-sm btn-outline-secondary">Unsubscribe</button>
+                    </form>
+                {% else %}
+                    <form method="post" action="{% url 'subscribe_publisher' publisher.pk %}">
+                        {% csrf_token %}
+                        <input type="hidden" name="next" value="{% url 'manage_subscriptions' %}">
+                        <button type="submit" class="btn btn-sm btn-primary">Subscribe</button>
+                    </form>
+                {% endif %}
+            </div>
+        {% empty %}
+            <p class="text-muted">No publishers available yet.</p>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

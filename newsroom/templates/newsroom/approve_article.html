@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Review Article</h1>
+<form method="post" class="mt-3 card card-body">
+    {% csrf_token %}
+    {% if form.non_field_errors %}
+        <div class="alert alert-danger">
+            {% for error in form.non_field_errors %}{{ error }}{% endfor %}
+        </div>
+    {% endif %}
+    {% for field in form %}
+        <div class="mb-3">
+            {% if field.name == "approved" %}
+                <div class="form-check">
+                    {{ field }}
+                    <label class="form-check-label" for="{{ field.id_for_label }}">
+                        Approve for publishing
+                    </label>
+                </div>
+            {% else %}
+                <label class="form-label" for="{{ field.id_for_label }}">{{ field.label }}</label>
+                {{ field }}
+            {% endif %}
+            {% for error in field.errors %}
+                <div class="text-danger small">{{ error }}</div>
+            {% endfor %}
+        </div>
+    {% endfor %}
+    <button class="btn btn-success">Save decision</button>
+    <a class="btn btn-outline-danger" href="{% url 'article_delete' article.pk %}">Delete</a>
+    <a class="btn btn-link" href="{% url 'pending_articles' %}">Back to queue</a>
+</form>
+{% endblock %}

@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center">
+    <h1>My Articles</h1>
+    <a class="btn btn-primary" href="{% url 'article_create' %}">New Article</a>
+</div>
+<p class="text-muted">Draft and pending pieces appear here until an editor approves them.</p>
+<table class="table mt-3">
+    <thead>
+    <tr>
+        <th>Title</th>
+        <th>Status</th>
+        <th>Created</th>
+        <th>Actions</th>
+    </tr>
+    </thead>
+    <tbody>
+    {% for article in articles %}
+        <tr>
+            <td>{{ article.title }}</td>
+            <td>
+                {% if article.approved %}
+                    <span class="badge text-bg-success">Approved</span>
+                {% else %}
+                    <span class="badge text-bg-warning">Pending review</span>
+                {% endif %}
+            </td>
+            <td>{{ article.created_at|date:"M j, Y H:i" }}</td>
+            <td class="text-nowrap">
+                <a class="btn btn-sm btn-outline-primary" href="{% url 'article_edit' article.pk %}">Edit</a>
+                <a class="btn btn-sm btn-outline-danger" href="{% url 'article_delete' article.pk %}">Delete</a>
+            </td>
+        </tr>
+    {% empty %}
+        <tr><td colspan="4">You have not submitted any articles yet.</td></tr>
+    {% endfor %}
+    </tbody>
+</table>
+{% endblock %}
