@@ -1,4 +1,8 @@
-"""Role-based permission classes for the newsroom REST API."""
+"""Role-based permission classes for the newsroom REST API.
+
+Each class encodes a single access rule so API views remain declarative.
+Combine them with DRF ``permission_classes`` on individual endpoints.
+"""
 
 from rest_framework.permissions import SAFE_METHODS, BasePermission
 
