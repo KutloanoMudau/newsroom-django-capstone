@@ -1,0 +1,34 @@
+# Optional local stack: app + MariaDB
+# Default single Dockerfile uses SQLite (USE_SQLITE=1) and needs no compose file.
+services:
+  web:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      USE_SQLITE: "0"
+      DJANGO_ALLOWED_HOSTS: "*"
+      DJANGO_DEBUG: "True"
+      DJANGO_SECRET_KEY: docker-compose-insecure-change-me
+      DB_NAME: newsroom_db
+      DB_USER: newsroom_user
+      DB_PASSWORD: newsroom_pass
+      DB_HOST: db
+      DB_PORT: "3306"
+    depends_on:
+      db:
+        condition: service_healthy
+  db:
+    image: mariadb:11
+    environment:
+      MYSQL_DATABASE: newsroom_db
+      MYSQL_USER: newsroom_user
+      MYSQL_PASSWORD: newsroom_pass
+      MYSQL_ROOT_PASSWORD: rootpass
+    ports:
+      - "3306:3306"
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      timeout: 5s
+      retries: 20

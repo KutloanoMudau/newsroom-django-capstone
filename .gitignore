@@ -7,10 +7,10 @@ __pycache__/
 # Virtual environments
 venv/
 .venv/
+.docs-venv/
 env/
 ENV/
 virtualenv/
-.docs-venv/
 
 # Distribution / packaging
 build/
